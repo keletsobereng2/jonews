@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joy in A Box – Home Décor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FAF7F2;
+      --blush:   #F2D7C0;
+      --sage:    #8CA898;
+      --clay:    #C4775A;
+      --charcoal:#2D2D2D;
+      --white:   #FFFFFF;
+      --light:   #F5F0EB;
+      --border:  #E8E0D8;
+      --display: 'Playfair Display', serif;
+      --body:    'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--cream); color: var(--charcoal); line-height: 1.6; }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== UTILITY ===== */
+    .btn {
+      display: inline-block;
+      padding: .75rem 2rem;
+      border-radius: 2px;
+      font-weight: 500;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .btn-primary { background: var(--clay); color: #fff; border: 2px solid var(--clay); }
+    .btn-primary:hover { background: transparent; color: var(--clay); }
+    .btn-outline { background: transparent; color: var(--charcoal); border: 2px solid var(--charcoal); }
+    .btn-outline:hover { background: var(--charcoal); color: #fff; }
+    .section-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: .5rem; }
+    .section-title { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 1rem; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .header-icons { display: flex; gap: 1.2rem; font-size: 1.2rem; cursor: pointer; }
+    .header-icons span:hover { color: var(--clay); }
+    .logo {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      position: absolute; left: 50%; transform: translateX(-50%);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--clay); }
+
+    /* NAV */
+    nav { background: var(--charcoal); }
+    .nav-list {
+      display: flex; justify-content: center; gap: 0;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: block; padding: .85rem 1.4rem;
+      color: #fff; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase;
+      transition: background .2s;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--clay); }
+    .dropdown {
+      display: none; position: absolute; top: 100%; left: 0;
+      background: var(--charcoal); min-width: 180px;
+      border-top: 2px solid var(--clay); z-index: 200;
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: .65rem 1.2rem;
+      color: #ccc; font-size: .82rem;
+    }
+    .dropdown a:hover { color: #fff; background: rgba(255,255,255,.05); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: .5rem; }
+    .hamburger span { width: 24px; height: 2px; background: #fff; display: block; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--charcoal); color: #ccc; padding: 3.5rem 1.5rem 1.5rem; margin-top: 5rem; }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem; max-width: 1200px; margin: 0 auto 2.5rem;
+    }
+    .footer-col h4 { color: #fff; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-col p, .footer-col a { font-size: .85rem; line-height: 2; color: #aaa; display: block; }
+    .footer-col a:hover { color: var(--blush); }
+    .newsletter-form { display: flex; gap: .5rem; margin-top: .75rem; }
+    .newsletter-form input {
+      flex: 1; padding: .55rem .8rem; border: 1px solid #555; background: #3a3a3a;
+      color: #fff; font-size: .85rem; border-radius: 2px;
+    }
+    .newsletter-form button {
+      padding: .55rem 1rem; background: var(--clay); color: #fff;
+      border: none; cursor: pointer; font-size: .82rem; border-radius: 2px;
+    }
+    .social-links { display: flex; gap: 1rem; margin-top: .75rem; font-size: 1.2rem; }
+    .social-links a:hover { color: var(--blush); }
+    .footer-bottom { text-align: center; font-size: .78rem; color: #666; border-top: 1px solid #3a3a3a; padding-top: 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .float-btns { position: fixed; bottom: 2rem; right: 1.5rem; display: flex; flex-direction: column; gap: .75rem; z-index: 300; }
+    .float-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; cursor: pointer; border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
+      transition: transform .2s;
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    .float-wa { background: #25D366; color: #fff; }
+    .float-top { background: var(--clay); color: #fff; }
+
+    /* ===== HOME PAGE ===== */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 90vh; align-items: center;
+    }
+    .hero-content { padding: 4rem 3rem 4rem 1.5rem; }
+    .hero-content .section-label { font-size: .8rem; }
+    .hero-content h1 { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero-content h1 em { color: var(--clay); font-style: normal; }
+    .hero-content p { font-size: 1.05rem; color: #666; margin-bottom: 2rem; max-width: 460px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-img {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80') center/cover no-repeat;
+    }
+
+    .featured-section { padding: 5rem 0; }
+    .featured-header { text-align: center; margin-bottom: 3rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
+    .product-card { background: var(--white); border: 1px solid var(--border); transition: box-shadow .25s; }
+    .product-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+    .product-card img { width: 100%; height: 260px; object-fit: cover; }
+    .product-info { padding: 1.2rem; }
+    .product-info h3 { font-family: var(--display); font-size: 1.1rem; margin-bottom: .35rem; }
+    .product-info .price { color: var(--clay); font-weight: 600; font-size: 1rem; }
+    .product-actions { display: flex; gap: .5rem; margin-top: .8rem; }
+    .product-actions button {
+      flex: 1; padding: .5rem; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px; transition: all .2s;
+    }
+    .add-cart { background: var(--charcoal); color: #fff; border: none; }
+    .add-cart:hover { background: var(--clay); }
+    .add-fav { background: transparent; border: 1px solid var(--border); color: var(--charcoal); }
+    .add-fav:hover { border-color: var(--clay); color: var(--clay); }
+
+    .promo-banner {
+      background: var(--blush); padding: 4rem 1.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem;
+    }
+    .promo-banner img { height: 360px; object-fit: cover; width: 100%; }
+    .promo-content { padding: 2rem; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; padding: 4rem 0; }
+    .why-item .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .why-item h4 { font-family: var(--display); font-size: 1.1rem; margin-bottom: .5rem; }
+    .why-item p { font-size: .88rem; color: #777; }
+
+    /* ===== DECOR PAGE ===== */
+    .page-hero {
+      height: 340px;
+      background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .page-hero::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.42); }
+    .page-hero-content { position: relative; z-index: 1; text-align: center; color: #fff; }
+    .page-hero-content h1 { font-family: var(--display); font-size: clamp(2rem, 5vw, 3.5rem); }
+    .page-hero-content p { margin-top: .75rem; font-size: 1.05rem; opacity: .9; }
+
+    .filter-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .filter-bar .container { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .filter-bar select {
+      padding: .45rem .9rem; border: 1px solid var(--border);
+      background: transparent; font-size: .85rem; border-radius: 2px; cursor: pointer;
+    }
+    .filter-label { font-size: .82rem; color: #888; }
+
+    .shop-layout { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; padding: 3rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .sidebar h3 { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; color: var(--charcoal); }
+    .sidebar ul li { padding: .4rem 0; font-size: .88rem; color: #666; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .sidebar ul li:hover { color: var(--clay); }
+    .sidebar ul li.active { color: var(--clay); font-weight: 600; }
+    .price-range input { width: 100%; margin-top: .5rem; accent-color: var(--clay); }
+    .sidebar-section { margin-bottom: 2rem; }
+
+    /* ===== MADE TO ORDER PAGE ===== */
+    .mto-hero {
+      height: 400px;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .mto-hero::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.48); }
+
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; padding: 5rem 0; }
+    .step { text-align: center; padding: 2.5rem 2rem; position: relative; }
+    .step:not(:last-child)::after {
+      content: '→'; position: absolute; right: -10px; top: 50%;
+      transform: translateY(-50%); font-size: 1.5rem; color: var(--border);
+    }
+    .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--clay); color: #fff;
+      font-family: var(--display); font-size: 1.4rem; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; }
+    .step h4 { font-family: var(--display); font-size: 1.1rem; margin-bottom: .5rem; }
+    .step p { font-size: .85rem; color: #777; }
+
+    .mto-form-section { background: var(--white); padding: 5rem 1.5rem; }
+    .mto-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 500; margin-bottom: .5rem; letter-spacing: .04em; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: .75rem 1rem; border: 1px solid var(--border);
+      background: var(--cream); font-size: .9rem; font-family: var(--body);
+      border-radius: 2px; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--clay);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { text-align: right; }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto; gap: 1rem;
+    }
+    .gallery-grid .tall { grid-row: span 2; }
+    .gallery-grid img { width: 100%; height: 260px; object-fit: cover; }
+    .gallery-grid .tall img { height: 538px; }
+
+    /* ===== FLUFF & SNUGGLES ===== */
+    .fs-hero {
+      height: 420px;
+      background: url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .fs-hero::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.4); }
+
+    .pet-categories { display: flex; gap: 1rem; justify-content: center; padding: 2.5rem 0 1rem; flex-wrap: wrap; }
+    .cat-pill {
+      padding: .6rem 1.6rem; border-radius: 30px;
+      border: 1.5px solid var(--border); font-size: .85rem; cursor: pointer; transition: all .2s;
+    }
+    .cat-pill:hover, .cat-pill.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .fs-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; padding: 2rem 0 5rem; }
+
+    .pet-banner {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--sage); color: #fff; align-items: center;
+    }
+    .pet-banner img { height: 360px; object-fit: cover; width: 100%; }
+    .pet-banner-content { padding: 3rem; }
+    .pet-banner-content .section-label { color: rgba(255,255,255,.7); }
+    .pet-banner-content h2 { font-family: var(--display); font-size: 2rem; margin-bottom: 1rem; }
+
+    /* ===== CONTACT PAGE ===== */
+    .contact-hero {
+      height: 320px;
+      background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .contact-hero::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.5); }
+
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .contact-info h2 { font-family: var(--display); font-size: 2rem; margin-bottom: 1.5rem; }
+    .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .contact-detail .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-detail h4 { font-size: .88rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .25rem; }
+    .contact-detail p { font-size: .9rem; color: #666; }
+    .map-placeholder { background: var(--blush); height: 240px; display: flex; align-items: center; justify-content: center; font-size: .9rem; color: #888; border: 1px solid var(--border); border-radius: 2px; margin-top: 2rem; }
+    .contact-form-card { background: var(--white); padding: 2.5rem; border: 1px solid var(--border); }
+    .contact-form-card h3 { font-family: var(--display); font-size: 1.6rem; margin-bottom: 2rem; }
+
+    .team-section { padding: 5rem 0; background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem; }
+    .team-card { text-align: center; }
+    .team-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 2px; margin-bottom: 1rem; }
+    .team-card h4 { font-family: var(--display); font-size: 1.05rem; }
+    .team-card span { font-size: .82rem; color: var(--sage); }
+
+    .faq-section { padding: 5rem 0; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0; cursor: pointer; font-weight: 500; font-size: .95rem;
+    }
+    .faq-q::after { content: '+'; font-size: 1.4rem; color: var(--clay); flex-shrink: 0; }
+    .faq-a { display: none; font-size: .9rem; color: #666; padding-bottom: 1.2rem; line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q::after { content: '−'; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { height: 55vw; }
+      .hero-content { padding: 2.5rem 1.5rem; }
+      .promo-banner, .shop-layout, .mto-form-grid, .contact-layout, .pet-banner { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid .tall { grid-row: span 1; }
+      .gallery-grid .tall img { height: 260px; }
+      .step:not(:last-child)::after { display: none; }
+      .hamburger { display: flex; }
+      .nav-list { display: none; flex-direction: column; }
+      .nav-list.open { display: flex; }
+      .dropdown { position: static; display: block; background: #222; }
+      .logo { font-size: 1.25rem; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-top">
+    <div style="width:120px;"></div>
+    <a class="logo" onclick="showPage('home')">Joy <span>in A</span> Box</a>
+    <div class="header-icons">
+      <span title="Account">👤</span>
+      <span title="Favourites">♡</span>
+      <span title="Cart">🛍</span>
+    </div>
+  </div>
+  <nav>
+    <div class="container" style="position:relative">
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="mainNav">
+        <li class="nav-item">
+          <a class="nav-link active" onclick="showPage('home')">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('decor')">Décor ▾</a>
+          <div class="dropdown">
+            <a onclick="showPage('decor')">Living Room</a>
+            <a onclick="showPage('decor')">Bedroom</a>
+            <a onclick="showPage('decor')">Kitchen & Dining</a>
+            <a onclick="showPage('decor')">Outdoor</a>
+            <a onclick="showPage('decor')">Sale Items</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('mto')">Made-To-Order ▾</a>
+          <div class="dropdown">
+            <a onclick="showPage('mto')">Custom Furniture</a>
+            <a onclick="showPage('mto')">Bespoke Art</a>
+            <a onclick="showPage('mto')">Personalised Gifts</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('fluff')">Fluff & Snuggles ▾</a>
+          <div class="dropdown">
+            <a onclick="showPage('fluff')">Dog Accessories</a>
+            <a onclick="showPage('fluff')">Cat Accessories</a>
+            <a onclick="showPage('fluff')">Pet Beds</a>
+            <a onclick="showPage('fluff')">Toys & Treats</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('contact')">Contact / About</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="section-label">New Season Collection</p>
+      <h1>Bring <em>Joy</em> into Every Corner of Your Home</h1>
+      <p>Curated home décor, bespoke made-to-order pieces, and cosy accessories for you — and your pets.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" onclick="showPage('decor')">Shop Décor</a>
+        <a class="btn btn-outline" onclick="showPage('mto')">Order Custom</a>
+      </div>
+    </div>
+    <div class="hero-img"></div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-header">
+        <p class="section-label">Bestsellers</p>
+        <h2 class="section-title">Curated Favourites</h2>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Linen Sofa" loading="lazy"/>
+          <div class="product-info">
+            <h3>Linen Cloud Sofa</h3>
+            <p style="font-size:.82rem;color:#888;margin:.25rem 0 .5rem">Living Room</p>
+            <div class="price">M 12,500</div>
+            <div class="product-actions">
+              <button class="add-cart">Add to Cart</button>
+              <button class="add-fav">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80" alt="Ceramic Lamp" loading="lazy"/>
+          <div class="product-info">
+            <h3>Ceramic Arc Lamp</h3>
+            <p style="font-size:.82rem;color:#888;margin:.25rem 0 .5rem">Lighting</p>
+            <div class="price">M 3,200</div>
+            <div class="product-actions">
+              <button class="add-cart">Add to Cart</button>
+              <button class="add-fav">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Throw Pillows" loading="lazy"/>
+          <div class="product-info">
+            <h3>Sage Velvet Cushions (Set of 3)</h3>
+            <p style="font-size:.82rem;color:#888;margin:.25rem 0 .5rem">Textiles</p>
+            <div class="price">M 980</div>
+            <div class="product-actions">
+              <button class="add-cart">Add to Cart</button>
+              <button class="add-fav">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Woven Basket" loading="lazy"/>
+          <div class="product-info">
+            <h3>Handwoven Storage Basket</h3>
+            <p style="font-size:.82rem;color:#888;margin:.25rem 0 .5rem">Storage</p>
+            <div class="price">M 650</div>
+            <div class="product-actions">
+              <button class="add-cart">Add to Cart</button>
+              <button class="add-fav">♡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <section class="promo-banner">
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Custom Pieces" loading="lazy"/>
+    <div class="promo-content">
+      <p class="section-label">Made For You</p>
+      <h2 class="section-title">One-of-a-Kind Pieces, Built to Your Vision</h2>
+      <p style="color:#555;margin-bottom:2rem">Tell us what you imagine and our artisans will bring it to life — from custom furniture to personalised wall art.</p>
+      <a class="btn btn-primary" onclick="showPage('mto')">Start Your Order</a>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="featured-section" style="background:var(--white)">
+    <div class="container">
+      <div class="featured-header">
+        <p class="section-label">Why Joy in A Box</p>
+        <h2 class="section-title">Shopping That Feels Good</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="icon">🚚</div>
+          <h4>Free Delivery</h4>
+          <p>On all orders over M 500 nationwide.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon">✋</div>
+          <h4>Handcrafted Quality</h4>
+          <p>Each piece is made by skilled local artisans.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon">↩</div>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free returns, no questions asked.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon">🌿</div>
+          <h4>Sustainably Sourced</h4>
+          <p>We care about people, pets, and the planet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter teaser -->
+  <section style="background:var(--clay);color:#fff;text-align:center;padding:4rem 1.5rem">
+    <p class="section-label" style="color:rgba(255,255,255,.7)">Stay in the loop</p>
+    <h2 class="section-title" style="color:#fff">Get 10% Off Your First Order</h2>
+    <p style="opacity:.85;margin-bottom:2rem">Subscribe for styling inspiration, new arrivals, and exclusive deals.</p>
+    <div style="display:flex;gap:.5rem;max-width:420px;margin:0 auto;flex-wrap:wrap">
+      <input type="email" placeholder="your@email.com" style="flex:1;padding:.75rem 1rem;border:none;font-size:.9rem;min-width:0"/>
+      <button class="btn btn-outline" style="border-color:#fff;color:#fff;white-space:nowrap">Subscribe</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: DÉCOR ===== -->
+<div class="page" id="decor">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80')">
+    <div class="page-hero-content">
+      <h1>Home Décor</h1>
+      <p>Timeless pieces for every room in your home</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="container">
+      <span class="filter-label">Filter by:</span>
+      <select><option>All Categories</option><option>Living Room</option><option>Bedroom</option><option>Kitchen</option><option>Outdoor</option></select>
+      <select><option>Sort: Featured</option><option>Price: Low–High</option><option>Price: High–Low</option><option>Newest</option></select>
+      <select><option>All Prices</option><option>Under M 500</option><option>M 500–2000</option><option>M 2000+</option></select>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Categories</h3>
+        <ul>
+          <li class="active">All Items</li>
+          <li>Living Room</li>
+          <li>Bedroom</li>
+          <li>Kitchen & Dining</li>
+          <li>Bathroom</li>
+          <li>Outdoor</li>
+          <li>Lighting</li>
+          <li>Textiles</li>
+          <li>Storage</li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>Price Range</h3>
+        <input type="range" min="0" max="20000" value="10000" class="price-range"/>
+        <p style="font-size:.8rem;color:#888;margin-top:.5rem">Up to M 10,000</p>
+      </div>
+      <div class="sidebar-section">
+        <h3>Colour</h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+          <div style="width:26px;height:26px;border-radius:50%;background:#C4775A;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #ccc" title="Clay"></div>
+          <div style="width:26px;height:26px;border-radius:50%;background:#8CA898;cursor:pointer" title="Sage"></div>
+          <div style="width:26px;height:26px;border-radius:50%;background:#F2D7C0;cursor:pointer" title="Blush"></div>
+          <div style="width:26px;height:26px;border-radius:50%;background:#2D2D2D;cursor:pointer" title="Charcoal"></div>
+          <div style="width:26px;height:26px;border-radius:50%;background:#fff;cursor:pointer;border:1px solid #ccc" title="White"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <div>
+      <p style="font-size:.85rem;color:#888;margin-bottom:1.5rem">Showing 8 of 64 products</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Sofa" loading="lazy"/>
+          <div class="product-info"><h3>Linen Cloud Sofa</h3><p style="font-size:.78rem;color:#888">Living Room</p><div class="price">M 12,500</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=600&q=80" alt="Table" loading="lazy"/>
+          <div class="product-info"><h3>Oak Side Table</h3><p style="font-size:.78rem;color:#888">Living Room</p><div class="price">M 2,800</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80" alt="Lamp" loading="lazy"/>
+          <div class="product-info"><h3>Ceramic Arc Lamp</h3><p style="font-size:.78rem;color:#888">Lighting</p><div class="price">M 3,200</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Cushions" loading="lazy"/>
+          <div class="product-info"><h3>Sage Velvet Cushions</h3><p style="font-size:.78rem;color:#888">Textiles</p><div class="price">M 980</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Basket" loading="lazy"/>
+          <div class="product-info"><h3>Woven Storage Basket</h3><p style="font-size:.78rem;color:#888">Storage</p><div class="price">M 650</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="Shelf" loading="lazy"/>
+          <div class="product-info"><h3>Floating Wall Shelf</h3><p style="font-size:.78rem;color:#888">Storage</p><div class="price">M 1,100</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Mirror" loading="lazy"/>
+          <div class="product-info"><h3>Arch Rattan Mirror</h3><p style="font-size:.78rem;color:#888">Bedroom</p><div class="price">M 1,750</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=600&q=80" alt="Rug" loading="lazy"/>
+          <div class="product-info"><h3>Berber Wool Rug 2×3m</h3><p style="font-size:.78rem;color:#888">Textiles</p><div class="price">M 4,500</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn btn-outline">Load More Products</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: MADE TO ORDER ===== -->
+<div class="page" id="mto">
+  <div class="mto-hero page-hero" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80')">
+    <div class="page-hero-content">
+      <h1>Made-To-Order</h1>
+      <p>Bespoke pieces crafted exactly the way you dream them</p>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section style="background:var(--white);padding:2rem 0 0">
+    <div class="container">
+      <div style="text-align:center;padding-top:3rem">
+        <p class="section-label">The Process</p>
+        <h2 class="section-title">Four Steps to Your Perfect Piece</h2>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Share Your Vision</h4>
+          <p>Fill in our design brief with dimensions, materials, and inspiration images.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>We Design It</h4>
+          <p>Our artisans send you a detailed sketch and material samples within 3 days.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>You Approve</h4>
+          <p>Refine the design together until it's exactly right. Zero commitment until you're happy.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>We Craft & Deliver</h4>
+          <p>Your piece is handmade and delivered within 2–6 weeks, fully insured.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="container" style="padding:3rem 1.5rem">
+    <p class="section-label">Past Work</p>
+    <h2 class="section-title" style="margin-bottom:1.5rem">From Our Workshop</h2>
+    <div class="gallery-grid">
+      <div class="tall">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Custom sofa" loading="lazy"/>
+      </div>
+      <div><img src="https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=600&q=80" alt="Custom table" loading="lazy"/></div>
+      <div><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="Custom shelves" loading="lazy"/></div>
+      <div><img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=600&q=80" alt="Custom rug" loading="lazy"/></div>
+      <div><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80" alt="Custom lamp" loading="lazy"/></div>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section class="mto-form-section">
+    <div class="container">
+      <div style="max-width:1000px;margin:0 auto">
+        <p class="section-label">Place a Request</p>
+        <h2 class="section-title" style="margin-bottom:2.5rem">Start Your Custom Order</h2>
+        <div class="mto-form-grid">
+          <div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Lineo Mokoena"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="lineo@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+266 5000 0000"/>
+            </div>
+            <div class="form-group">
+              <label>Product Type</label>
+              <select>
+                <option>Select a category</option>
+                <option>Furniture</option>
+                <option>Wall Art</option>
+                <option>Textiles & Rugs</option>
+                <option>Lighting</option>
+                <option>Storage</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="form-group">
+              <label>Dimensions (cm)</label>
+              <input type="text" placeholder="e.g. 200 W × 90 D × 75 H"/>
+            </div>
+            <div class="form-group">
+              <label>Preferred Materials</label>
+              <input type="text" placeholder="e.g. solid oak, linen upholstery"/>
+            </div>
+            <div class="form-group">
+              <label>Your Budget (M)</label>
+              <select>
+                <option>Under M 2,000</option>
+                <option>M 2,000–5,000</option>
+                <option>M 5,000–15,000</option>
+                <option>M 15,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Describe Your Vision</label>
+              <textarea placeholder="Tell us about the piece — style, colours, how you'll use it, inspiration images URLs…"></textarea>
+            </div>
+            <div class="form-submit">
+              <button class="btn btn-primary">Submit My Request →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: FLUFF & SNUGGLES ===== -->
+<div class="page" id="fluff">
+  <div class="fs-hero page-hero" style="background-image:url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1400&q=80')">
+    <div class="page-hero-content">
+      <h1>Fluff & Snuggles</h1>
+      <p>Because your pets deserve beautiful things too</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pet-categories">
+      <div class="cat-pill active">All Pets</div>
+      <div class="cat-pill">🐕 Dogs</div>
+      <div class="cat-pill">🐈 Cats</div>
+      <div class="cat-pill">🐰 Small Animals</div>
+      <div class="cat-pill">🐦 Birds</div>
+    </div>
+
+    <div class="fs-product-grid">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80" alt="Pet Bed" loading="lazy"/>
+        <div class="product-info"><h3>Bouclé Pet Bed – Large</h3><p style="font-size:.78rem;color:#888">Dog • Cat</p><div class="price">M 1,400</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&q=80" alt="Collar" loading="lazy"/>
+        <div class="product-info"><h3>Leather & Brass Collar</h3><p style="font-size:.78rem;color:#888">Dog</p><div class="price">M 420</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=600&q=80" alt="Cat toy" loading="lazy"/>
+        <div class="product-info"><h3>Organic Catnip Toys (Set of 4)</h3><p style="font-size:.78rem;color:#888">Cat</p><div class="price">M 280</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Dog walking" loading="lazy"/>
+        <div class="product-info"><h3>Rope & Canvas Lead</h3><p style="font-size:.78rem;color:#888">Dog</p><div class="price">M 320</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1567077079996-4cb00c7b3e83?w=600&q=80" alt="Pet bowl" loading="lazy"/>
+        <div class="product-info"><h3>Ceramic Elevated Food Bowl</h3><p style="font-size:.78rem;color:#888">Dog • Cat</p><div class="price">M 550</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?w=600&q=80" alt="Cat tree" loading="lazy"/>
+        <div class="product-info"><h3>Rattan Cat Climbing Tree</h3><p style="font-size:.78rem;color:#888">Cat</p><div class="price">M 2,100</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Dog toy" loading="lazy"/>
+        <div class="product-info"><h3>Natural Rope Dog Toy</h3><p style="font-size:.78rem;color:#888">Dog</p><div class="price">M 180</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1601758174493-45d0a4d3e407?w=600&q=80" alt="Pet blanket" loading="lazy"/>
+        <div class="product-info"><h3>Sherpa Snuggle Blanket</h3><p style="font-size:.78rem;color:#888">Dog • Cat</p><div class="price">M 760</div><div class="product-actions"><button class="add-cart">Add to Cart</button><button class="add-fav">♡</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pet Banner -->
+  <div class="pet-banner">
+    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800&q=80" alt="Happy pet" loading="lazy"/>
+    <div class="pet-banner-content">
+      <p class="section-label">Custom Pet Accessories</p>
+      <h2>Personalise Their Favourite Things</h2>
+      <p style="margin-bottom:1.5rem;opacity:.85">Add your pet's name to beds, collars, blankets, and more. The perfect gift for the fur parent in your life.</p>
+      <a class="btn btn-primary" onclick="showPage('mto')">Customise Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CONTACT / ABOUT ===== -->
+<div class="page" id="contact">
+  <div class="contact-hero page-hero" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80')">
+    <div class="page-hero-content">
+      <h1>Contact & About</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </div>
+
+  <!-- About Band -->
+  <section style="background:var(--blush);padding:4rem 1.5rem;text-align:center">
+    <div class="container" style="max-width:700px">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Born from a Love of Beautiful Homes</h2>
+      <p style="color:#555;font-size:1rem;line-height:1.8">Joy in A Box started in a small Maseru studio in 2019 — a labour of love by a team of designers, makers, and pet enthusiasts who believed your home should tell your story. Today we create hand-crafted décor, bespoke furniture, and cosy pet accessories, all with the intention of bringing a little more joy into everyday life.</p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-section">
+    <div class="container">
+      <p class="section-label">The Faces Behind Joy</p>
+      <h2 class="section-title" style="margin-bottom:2.5rem">Meet the Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Founder" loading="lazy"/>
+          <h4>Naledi Mokoena</h4>
+          <span>Co-founder & Creative Director</span>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Designer" loading="lazy"/>
+          <h4>Thabo Letsie</h4>
+          <span>Head of Furniture Design</span>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Pet Buyer" loading="lazy"/>
+          <h4>Sefika Ntlheki</h4>
+          <span>Pet Accessories Buyer</span>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Ops" loading="lazy"/>
+          <h4>Rethabile Tau</h4>
+          <span>Operations & Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Layout -->
+  <section>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <div class="contact-detail">
+          <span class="icon">📍</span>
+          <div><h4>Visit Us</h4><p>12 Kingsway Avenue<br>Maseru 100, Lesotho</p></div>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">📞</span>
+          <div><h4>Call Us</h4><p>+266 2232 1234<br>Mon–Fri, 8am–5pm</p></div>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">✉️</span>
+          <div><h4>Email Us</h4><p>hello@joyinabox.ls</p></div>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">💬</span>
+          <div><h4>WhatsApp</h4><p>+266 5800 0000</p></div>
+        </div>
+        <div class="map-placeholder">🗺 Interactive Map — Kingsway Ave, Maseru</div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Send Us a Message</h3>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full Name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+        <div class="form-group"><label>Subject</label>
+          <select>
+            <option>General Enquiry</option>
+            <option>Order Status</option>
+            <option>Custom Order</option>
+            <option>Returns & Refunds</option>
+            <option>Press & Partnerships</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="How can we help?"></textarea></div>
+        <button class="btn btn-primary" style="width:100%">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container" style="max-width:800px">
+      <p class="section-label">Questions</p>
+      <h2 class="section-title" style="margin-bottom:2rem">Frequently Asked</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does delivery take?</div>
+        <div class="faq-a">Standard delivery takes 3–5 business days within Maseru and 5–10 days for other regions. Made-to-order pieces take 2–6 weeks depending on complexity. You'll receive tracking as soon as your order ships.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I return a product?</div>
+        <div class="faq-a">Yes! We offer a 30-day return policy for all standard stock items in original condition. Custom and made-to-order pieces are non-refundable unless faulty, but we'll always work with you to make things right.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I start a custom order?</div>
+        <div class="faq-a">Head to our Made-To-Order page and fill out the design brief form. One of our designers will contact you within 24–48 hours to discuss your vision and send an initial quote.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept?</div>
+        <div class="faq-a">We accept all major credit and debit cards, EFT transfers, and M-Pesa. A 50% deposit is required for all made-to-order items before production begins.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you ship outside Lesotho?</div>
+        <div class="faq-a">Currently we ship to Lesotho and South Africa. We're working on expanding to other SADC countries soon. Contact us for a custom international quote.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Joy in A Box</h4>
+      <p>Home décor and bespoke pieces crafted with care in Maseru, Lesotho.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">👥</a>
+        <a href="#" title="Pinterest">📌</a>
+        <a href="#" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a onclick="showPage('decor')">Décor</a>
+      <a onclick="showPage('mto')">Made-To-Order</a>
+      <a onclick="showPage('fluff')">Fluff & Snuggles</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a onclick="showPage('contact')">About Us</a>
+      <a onclick="showPage('contact')">Contact</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Sustainability</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Track Order</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Get 10% off your first order and stay inspired.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Email address"/>
+        <button>Go</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Joy in A Box. All rights reserved. | Maseru, Lesotho</p>
+  </div>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="float-btns">
+  <button class="float-btn float-wa" onclick="alert('Opening WhatsApp…')" title="Chat on WhatsApp">💬</button>
+  <button class="float-btn float-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+</div>
+
+<script>
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const map = { home:0, decor:1, mto:2, fluff:3, contact:4 };
+    const links = document.querySelectorAll('.nav-link');
+    if (links[map[id]]) links[map[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Mobile nav toggle
+  function toggleNav() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+
+  // Filter pills (Fluff & Snuggles)
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
